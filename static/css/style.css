@@ -1,0 +1,186 @@
+@keyframes slideIn {
+    from {
+        transform: translateX(100%);
+        opacity: 0;
+    }
+    to {
+        transform: translateX(0);
+        opacity: 1;
+    }
+}
+
+@keyframes slideOut {
+    from {
+        transform: translateX(0);
+        opacity: 1;
+    }
+    to {
+        transform: translateX(100%);
+        opacity: 0;
+    }
+}
+
+.animate-slide-in {
+    animation: slideIn 0.3s ease-out forwards;
+}
+
+.slider {
+    -webkit-appearance: none;
+    appearance: none;
+    height: 6px;
+    background: #e5e7eb;
+    border-radius: 3px;
+    outline: none;
+}
+
+.slider::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 16px;
+    height: 16px;
+    background: #3b82f6;
+    border-radius: 50%;
+    cursor: pointer;
+    transition: transform 0.15s ease;
+}
+
+.slider::-webkit-slider-thumb:hover {
+    transform: scale(1.1);
+}
+
+.slider::-moz-range-thumb {
+    width: 16px;
+    height: 16px;
+    background: #3b82f6;
+    border-radius: 50%;
+    cursor: pointer;
+    border: none;
+    transition: transform 0.15s ease;
+}
+
+.slider::-moz-range-thumb:hover {
+    transform: scale(1.1);
+}
+
+.accordion-content {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.3s ease-out, padding 0.3s ease-out;
+    padding: 0 1rem;
+}
+
+.accordion-content.show {
+    max-height: 2000px;
+    padding: 1rem;
+}
+
+.accordion-content.hidden {
+    display: block !important;
+}
+
+.accordion-header .accordion-icon {
+    transition: transform 0.3s ease;
+}
+
+.accordion-header.active .accordion-icon {
+    transform: rotate(180deg);
+}
+
+#slider-handle {
+    z-index: 10;
+    transition: opacity 0.2s ease;
+}
+
+#slider-handle:hover {
+    opacity: 0.9;
+}
+
+#slider-handle::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: -10px;
+    right: -10px;
+    cursor: ew-resize;
+}
+
+#processed-overlay {
+    pointer-events: none;
+}
+
+#processed-overlay img {
+    position: absolute;
+    top: 0;
+    left: 0;
+}
+
+.operation-btn:active,
+.rotation-btn:active,
+.flip-btn:active,
+.edge-btn:active,
+.channel-btn:active {
+    transform: scale(0.98);
+}
+
+.slider-container {
+    padding: 0.5rem 0;
+}
+
+#histogram-canvas {
+    background: linear-gradient(to bottom, transparent 0%, transparent 100%);
+    background-size: 100% 25%;
+}
+
+.toast {
+    min-width: 280px;
+    max-width: 400px;
+}
+
+.operation-btn.loading,
+.edge-btn.loading,
+.rotation-btn.loading,
+.flip-btn.loading,
+.channel-btn.loading {
+    pointer-events: none;
+    opacity: 0.7;
+}
+
+#dropzone.drag-over {
+    border-color: #3b82f6;
+    background-color: rgba(59, 130, 246, 0.05);
+}
+
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: #f1f1f1;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #c1c1c1;
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #a1a1a1;
+}
+
+.histogram-channel-btn {
+    opacity: 0.6;
+    transition: opacity 0.2s ease;
+}
+
+.histogram-channel-btn.active {
+    opacity: 1;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+}
+
+.font-mono {
+    font-family: 'JetBrains Mono', monospace;
+}

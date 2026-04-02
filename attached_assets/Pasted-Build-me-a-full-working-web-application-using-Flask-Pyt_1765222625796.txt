@@ -1,0 +1,173 @@
+Build me a full working web application using Flask (Python) with Jinja templates, Bootstrap/Tailwind for styling, and OpenCV/Pillow for image preprocessing. The project must be delivered as a complete, runnable Flask application with the following characteristics:
+
+📌 1. Project Structure Requirements
+
+Create a real Flask project with:
+
+/app.py
+/static/
+    css/
+    js/
+    uploads/
+    processed/
+/templates/
+    index.html
+    gallery.html
+    viewer.html
+
+
+Everything must run from a single Flask server (backend + frontend).
+No React, no separate backend.
+
+📌 2. Features Required
+✅ Image Upload & Gallery
+
+Upload images (JPG, PNG).
+
+Save original image in /static/uploads/.
+
+Show all images in a gallery view.
+
+User can open an image to start preprocessing.
+
+✅ Preprocessing Tools (Backend + Frontend UI)
+
+Implement routes + UI controls for:
+
+Basic operations
+
+Convert to grayscale
+
+Binary threshold (manual + Otsu + adaptive)
+
+Gaussian blur
+
+Median blur
+
+Normalization [0–1]
+
+Histogram equalization
+
+Resize with slider
+
+Rotate (±90°, custom angle)
+
+Flip (horizontal/vertical)
+
+Channel segmentation (R, G, B)
+
+Advanced
+
+Edge detection (Canny, Sobel, Prewitt)
+
+ROI detection (simple contours)
+
+Interactive histogram (per channel)
+
+✅ Real-time Preview
+
+When the user adjusts a slider (e.g., blur intensity, threshold value), show a live preview without saving.
+
+Use AJAX/Fetch to send parameters to Flask and return the processed image as base64.
+
+✅ Undo / Redo System
+
+Maintain a Python list of image states:
+
+history = []
+redo_stack = []
+
+
+UI buttons:
+
+Undo
+
+Redo
+
+Reset to original
+
+✅ Split View Comparison Slider
+
+❗Important: Add a draggable vertical slider bar to compare original and processed image.
+
+The slider should:
+
+Display original image on the left
+
+Processed image on the right
+
+A draggable bar adjusts the proportion (like Figma/Photoshop compare tool)
+
+Implement using HTML/CSS/JS (no external paid library)
+
+Use two <img> tags stacked with clipping masks
+
+✅ Error Handling
+
+Reject non-image files
+
+Reject big files (>10 MB)
+
+Show clear error messages in UI
+
+📌 3. Tech Requirements
+Backend:
+
+Flask
+
+OpenCV
+
+Pillow
+
+Numpy
+
+Frontend:
+
+Jinja2
+
+Bootstrap or Tailwind
+
+Vanilla JS (no frameworks)
+
+📌 4. Pages Required
+1. index.html
+
+Upload form + image gallery.
+
+2. viewer.html
+
+Main editor with:
+
+Original + Processed images
+
+Controls panel (sliders, selects, buttons)
+
+Live preview
+
+Undo / Redo
+
+Download processed image
+
+Split view draggable comparison slider
+
+3. gallery.html
+
+List of uploaded images with delete option.
+
+📌 5. Deliverables
+
+Vercel AI must output:
+
+Full Flask code
+
+All routes implemented
+
+All Jinja templates
+
+All JS scripts for sliders, AJAX preview, draggable comparison bar
+
+CSS for layout
+
+File system management (upload, replace, delete)
+
+A README explaining how to run the project
